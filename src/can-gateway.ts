@@ -31,9 +31,11 @@ export function initCan(): void {
 }
 
 function onCanMessage(msg: CanMessage): void {
+  
   if (msg.id !== CAN_STATUS_ID) return;
-
+  console.log(msg.data)
   const state = msg.data[0];
+  
 
   // POST only on transition open → close
   if (state === 0x00 && lastDoorState === 0x01) {
