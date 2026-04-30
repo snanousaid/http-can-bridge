@@ -33,7 +33,6 @@ export function initCan(): void {
 function onCanMessage(msg: CanMessage): void {
   
   if (msg.id !== CAN_STATUS_ID) return;
-  console.log(msg.data)
   const state = msg.data[0];
   
 
